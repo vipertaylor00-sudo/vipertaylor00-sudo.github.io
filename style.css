@@ -1,0 +1,220 @@
+body {
+    background-color: #111; /* Fondo oscuro inicial */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    /* Usamos una fuente genérica al principio, luego cambiamos */
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    transition: background-color 1s ease;
+}
+
+/* Fondo para la escena del pastel */
+body.cake-mode {
+    background-color: #fff0f5; /* Un rosa muy pálido y festivo */
+}
+
+#c {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+}
+
+/* --- ESTILOS Y POSICIÓN DEL BOTÓN DE INICIO --- */
+.intro {
+    position: absolute;
+    z-index: 10;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    /* Mueve el botón hacia abajo para dejar espacio al texto de fuegos artificiales */
+    margin-top: 250px; 
+}
+
+/* Animación de entrada festiva para el botón */
+@keyframes popInBirthday {
+    0% { transform: scale(0) rotate(-15deg); opacity: 0; }
+    70% { transform: scale(1.2) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+#startBtn {
+    background: linear-gradient(45deg, #ff43d9, #b752ee);
+    color: white;
+    border: none;
+    padding: 18px 40px;
+    font-size: 22px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(207, 204, 204, 0.4);
+    font-weight: bold;
+    font-family: 'Pacifico', cursive; /* Usamos la fuente festiva también aquí */
+    letter-spacing: 1px;
+    
+    opacity: 0; /* Empieza oculto */
+    /* Aplica la animación con un retraso para que primero se vean los fuegos */
+    animation: popInBirthday 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+    animation-delay: 2.5s; 
+}
+
+#startBtn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(238, 82, 83, 0.6);
+}
+
+/* --- CONTENEDOR FINAL (TARJETA) --- */
+.card {
+    position: relative;
+    width: 100%; /* Ocupa el ancho */
+    height: 600px; /* Más alto para que quepa todo cómodamente */
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Alineamos arriba y bajamos con padding */
+    padding-top: 80px; /* Bajamos todo el contenido */
+    z-index: 20;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+/* --- TIPOGRAFÍA FESTIVA DEL TEXTO FINAL --- */
+.text {
+    font-family: 'Pacifico', cursive; /* Fuente de cumpleaños */
+    color: #d63031;
+    font-size: 35px; /* Más grande */
+    margin-bottom: 60px; /* Espacio entre texto y pastel */
+    text-shadow: 3px 3px 0px rgba(255,255,255,0.5), 5px 5px 10px rgba(0,0,0,0.1);
+    opacity: 0;
+    transform: translateY(-30px); /* Empieza un poco más arriba para caer */
+}
+
+.cake {
+    position: relative;
+    width: 250px;
+    height: 200px;
+}
+
+/* --- COLORES DEL PASTEL (CHOCOLATE Y NATA) --- */
+
+.plate {
+    position: absolute; bottom: -10px; left: -25px;
+    width: 300px; height: 110px;
+    background-color: #f7f1e3; /* Plato color crema */
+    border-radius: 50%;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    opacity: 0; 
+}
+
+.layer {
+    position: absolute; width: 250px; height: 100px;
+    border-radius: 50%;
+    opacity: 0;
+}
+
+/* Capas de Chocolate */
+.layer-bottom {
+    bottom: 0;
+    background-color: #5e3a1a; /* Chocolate oscuro (sombra) */
+    box-shadow: 0 5px 0 #4a2c12, 0 10px 0 #38200d, 0 15px 0 #291608;
+    z-index: 1;
+}
+
+.layer-middle {
+    bottom: 35px;
+    background-color: #8d5524; /* Bizcocho de chocolate */
+    box-shadow: 0 5px 0 #5e3a1a;
+    z-index: 2;
+}
+
+/* Capa superior (base del glaseado blanco) */
+.layer-top {
+    bottom: 70px;
+    background-color: #fff; /* Blanco */
+    box-shadow: 0 4px 0 #e0e0e0;
+    z-index: 3;
+}
+
+/* Glaseado Blanco y Chorreado */
+.icing {
+    position: absolute; top: 35px; left: 10px;
+    width: 230px; height: 90px;
+    background-color: #fff; /* Blanco */
+    border-radius: 50%; z-index: 4; opacity: 0;
+    box-shadow: inset 0 -5px 10px rgba(0,0,0,0.05); /* Sombra sutil interna */
+}
+
+.drip {
+    position: absolute;
+    background-color: #fff; /* Blanco */
+    width: 30px; height: 40px;
+    border-radius: 0 0 15px 15px;
+    z-index: 4; top: 75px; opacity: 0;
+}
+
+.drip1 { left: 40px; height: 50px; }
+.drip2 { left: 110px; height: 35px; }
+.drip3 { left: 180px; height: 55px; }
+
+/* Vela */
+.candle {
+    position: absolute; top: 0px; left: 115px;
+    width: 20px; height: 60px;
+    background: repeating-linear-gradient(45deg, #fff, #fff 5px, #74b9ff 5px, #74b9ff 10px); /* Vela azul/blanca */
+    z-index: 5; border-radius: 2px; opacity: 0;
+}
+
+.flame {
+    position: absolute; top: -25px; left: 2px;
+    width: 16px; height: 25px;
+    background-color: #fdcb6e;
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 0 10px #e17055;
+    animation: flicker 1s infinite alternate;
+    opacity: 0;
+}
+
+/* --- ANIMACIONES DE CONSTRUCCIÓN --- */
+
+@keyframes bounceInDown {
+    0% { transform: translateY(-500px); opacity: 0; }
+    60% { transform: translateY(30px); opacity: 1; }
+    80% { transform: translateY(-10px); }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideUp {
+    0% { transform: translateY(100px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeInScale {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes flicker {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.1) rotate(2deg); opacity: 0.8; }
+}
+
+/* Nueva animación festiva para el texto */
+@keyframes textFestiveIn {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- CLASES ACTIVADORAS (JS) --- */
+
+.build .plate { animation: slideUp 1s ease forwards; }
+.build .layer-bottom { animation: bounceInDown 0.8s ease forwards; animation-delay: 0.8s; }
+.build .layer-middle { animation: bounceInDown 0.8s ease forwards; animation-delay: 1.3s; }
+.build .layer-top { animation: bounceInDown 0.8s ease forwards; animation-delay: 1.8s; }
+.build .icing, .build .drip { animation: fadeInScale 1s ease forwards; animation-delay: 2.3s; }
+.build .candle { animation: slideUp 1s ease forwards; animation-delay: 3.0s; }
+.build .flame { animation: flicker 1s infinite alternate; animation-delay: 3.5s; opacity: 1; }
+
+.build-text {
+    animation: textFestiveIn 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    animation-delay: 3.8s; /* Aparece justo cuando se enciende la vela */
+}
